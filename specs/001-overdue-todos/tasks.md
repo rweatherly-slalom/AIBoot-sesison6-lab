@@ -23,7 +23,7 @@ description: "Executable task list for overdue todo item support"
 
 **Purpose**: Establish a clean baseline using the repository's existing React/Jest workspace; no new dependency or project initialization is required.
 
-- [ ] T001 Run the existing frontend baseline test command defined in packages/frontend/package.json and record any pre-existing failures before feature work
+- [X] T001 Run the existing frontend baseline test command defined in packages/frontend/package.json and record any pre-existing failures before feature work
 
 **Checkpoint**: Existing frontend tests have a known baseline and no dependency changes are planned.
 
@@ -49,16 +49,16 @@ No additional foundational code is required. The existing Todo payload, React co
 
 > Write these tests first and confirm they fail because overdue classification and presentation do not exist yet.
 
-- [ ] T002 [P] [US1] Add deterministic classification tests for past, today, future, completed, missing, and invalid due dates in packages/frontend/src/utils/__tests__/todoDate.test.js
-- [ ] T003 [P] [US1] Add observable TodoCard tests for overdue text, modifier class, retained due date, accessible status, and non-overdue exclusions in packages/frontend/src/components/__tests__/TodoCard.test.js
-- [ ] T004 [P] [US1] Add an API-loaded mixed-list integration test proving only eligible todos show overdue status in packages/frontend/src/__tests__/App.test.js
+- [X] T002 [P] [US1] Add deterministic classification tests for past, today, future, completed, missing, and invalid due dates in packages/frontend/src/utils/__tests__/todoDate.test.js
+- [X] T003 [P] [US1] Add observable TodoCard tests for overdue text, modifier class, retained due date, accessible status, and non-overdue exclusions in packages/frontend/src/components/__tests__/TodoCard.test.js
+- [X] T004 [P] [US1] Add an API-loaded mixed-list integration test proving only eligible todos show overdue status in packages/frontend/src/__tests__/App.test.js
 
 ### Implementation for User Story 1
 
-- [ ] T005 [US1] Implement local YYYY-MM-DD normalization, strict date-only validation, and pure isTodoOverdue(todo, currentDate) classification in packages/frontend/src/utils/todoDate.js
-- [ ] T006 [P] [US1] Add static overdue card accent and status styling with existing danger and spacing tokens for light/dark themes in packages/frontend/src/App.css
-- [ ] T007 [US1] Integrate isTodoOverdue into packages/frontend/src/components/TodoCard.js so eligible cards receive the modifier and visible accessible `Overdue` text without changing completion or action behavior
-- [ ] T008 [US1] Run the focused US1 suites for packages/frontend/src/utils/__tests__/todoDate.test.js, packages/frontend/src/components/__tests__/TodoCard.test.js, and packages/frontend/src/__tests__/App.test.js and fix only US1 regressions
+- [X] T005 [US1] Implement local YYYY-MM-DD normalization, strict date-only validation, and pure isTodoOverdue(todo, currentDate) classification in packages/frontend/src/utils/todoDate.js
+- [X] T006 [P] [US1] Add static overdue card accent and status styling with existing danger and spacing tokens for light/dark themes in packages/frontend/src/App.css
+- [X] T007 [US1] Integrate isTodoOverdue into packages/frontend/src/components/TodoCard.js so eligible cards receive the modifier and visible accessible `Overdue` text without changing completion or action behavior
+- [X] T008 [US1] Run the focused US1 suites for packages/frontend/src/utils/__tests__/todoDate.test.js, packages/frontend/src/components/__tests__/TodoCard.test.js, and packages/frontend/src/__tests__/App.test.js and fix only US1 regressions
 
 **Checkpoint**: User Story 1 is independently usable as the MVP and satisfies FR-001 through FR-005.
 
@@ -74,14 +74,14 @@ No additional foundational code is required. The existing Todo payload, React co
 
 > Add these tests before any US2 adjustment and confirm they detect stale or UTC-based calculations.
 
-- [ ] T009 [P] [US2] Add local-midnight and simulated next-day recomputation tests using injected current dates in packages/frontend/src/utils/__tests__/todoDate.test.js
-- [ ] T010 [P] [US2] Add TodoCard rerender tests for completion, reopening, past-to-future edits, and future-to-past edits in packages/frontend/src/components/__tests__/TodoCard.test.js
-- [ ] T011 [P] [US2] Add App integration tests proving toggle and edit API responses immediately replace the visible overdue state in packages/frontend/src/__tests__/App.test.js
+- [X] T009 [P] [US2] Add local-midnight and simulated next-day recomputation tests using injected current dates in packages/frontend/src/utils/__tests__/todoDate.test.js
+- [X] T010 [P] [US2] Add TodoCard rerender tests for completion, reopening, past-to-future edits, and future-to-past edits in packages/frontend/src/components/__tests__/TodoCard.test.js
+- [X] T011 [P] [US2] Add App integration tests proving toggle and edit API responses immediately replace the visible overdue state in packages/frontend/src/__tests__/App.test.js
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] Ensure packages/frontend/src/components/TodoCard.js invokes packages/frontend/src/utils/todoDate.js during every render using a fresh local date and contains no persisted, effect-managed, or component-local overdue state
-- [ ] T013 [US2] Run the focused US2 suites for packages/frontend/src/utils/__tests__/todoDate.test.js, packages/frontend/src/components/__tests__/TodoCard.test.js, and packages/frontend/src/__tests__/App.test.js and fix only US2 regressions
+- [X] T012 [US2] Ensure packages/frontend/src/components/TodoCard.js invokes packages/frontend/src/utils/todoDate.js during every render using a fresh local date and contains no persisted, effect-managed, or component-local overdue state
+- [X] T013 [US2] Run the focused US2 suites for packages/frontend/src/utils/__tests__/todoDate.test.js, packages/frontend/src/components/__tests__/TodoCard.test.js, and packages/frontend/src/__tests__/App.test.js and fix only US2 regressions
 
 **Checkpoint**: User Stories 1 and 2 satisfy FR-001 through FR-007 and remain independently testable at their documented boundaries.
 
@@ -91,8 +91,8 @@ No additional foundational code is required. The existing Todo payload, React co
 
 **Purpose**: Validate regression safety, production compilation, accessibility, themes, and responsive behavior across both stories.
 
-- [ ] T014 Run the complete workspace regression suite defined in package.json and resolve only failures caused by changes under packages/frontend/src/
-- [ ] T015 Execute the build and manual accessibility, light/dark theme, keyboard, and mobile-width scenarios documented in specs/001-overdue-todos/quickstart.md
+- [X] T014 Run the complete workspace regression suite defined in package.json and resolve only failures caused by changes under packages/frontend/src/
+- [X] T015 Execute the build and manual accessibility, light/dark theme, keyboard, and mobile-width scenarios documented in specs/001-overdue-todos/quickstart.md
 
 **Checkpoint**: All automated checks pass and manual validation confirms the status remains readable, non-color-only, and layout-safe.
 

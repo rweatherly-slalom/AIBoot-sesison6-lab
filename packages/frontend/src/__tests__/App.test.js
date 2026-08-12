@@ -144,6 +144,26 @@ describe('App Component', () => {
     });
   });
 
+  test('visually identifies only incomplete todos with a past due date as overdue', async () => {
+    server.use(
+      rest.get('/api/todos', (req, res, ctx) => {
+        return res(ctx.status(200), ctx.json([
+          { id: 1, title: 'Past incomplete', dueDate: '2020-01-01', completed: 0, createdAt: '2020-01-01T00:00:00Z' },
+          { id: 2, title: 'Past complete', dueDate: '2020-01-01', completed: 1, createdAt: '2020-01-02T00:00:00Z' },
+          { id: 3, title: 'No due date', dueDate: null, completed: 0, createdAt: '2020-01-03T00:00:00Z' }
+        ]));
+      })
+    );
+
+    render(<App />);
+
+    const overdueTodo = await screen.findByText('Past incomplete');
+    expect(overdueTodo.closest('.todo-card')).toHaveClass('overdue');
+    expect(screen.getAllByText('Overdue')).toHaveLength(1);
+    expect(screen.getByText('Past complete').closest('.todo-card')).not.toHaveClass('overdue');
+    expect(screen.getByText('No due date').closest('.todo-card')).not.toHaveClass('overdue');
+  });
+
   test('creates a new todo', async () => {
     render(<App />);
 
@@ -185,6 +205,52 @@ describe('App Component', () => {
 
     await waitFor(() => {
       expect(checkbox).toBeChecked();
+    });
+  });
+
+  test('removes overdue status after the toggle API response marks a past-due todo complete', async () => {
+    server.use(
+      rest.get('/api/todos', (req, res, ctx) => res(ctx.status(200), ctx.json([
+        { id: 1, title: 'Past todo', dueDate: '2020-01-01', completed: 0, createdAt: '2020-01-01T00:00:00Z' }
+      ]))),
+      rest.patch('/api/todos/:id/toggle', (req, res, ctx) => res(ctx.status(200), ctx.json({
+        id: 1, title: 'Past todo', dueDate: '2020-01-01', completed: 1, createdAt: '2020-01-01T00:00:00Z'
+      })))
+    );
+
+    render(<App />);
+
+    const todo = await screen.findByText('Past todo');
+    expect(todo.closest('.todo-card')).toHaveClass('overdue');
+    fireEvent.click(screen.getByRole('checkbox'));
+
+    await waitFor(() => {
+      expect(todo.closest('.todo-card')).not.toHaveClass('overdue');
+      expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+    });
+  });
+
+  test('updates overdue status after the edit API response changes a due date', async () => {
+    server.use(
+      rest.get('/api/todos', (req, res, ctx) => res(ctx.status(200), ctx.json([
+        { id: 1, title: 'Past todo', dueDate: '2020-01-01', completed: 0, createdAt: '2020-01-01T00:00:00Z' }
+      ]))),
+      rest.put('/api/todos/:id', (req, res, ctx) => res(ctx.status(200), ctx.json({
+        id: 1, title: 'Past todo', dueDate: '2099-01-01', completed: 0, createdAt: '2020-01-01T00:00:00Z'
+      })))
+    );
+
+    render(<App />);
+
+    const todo = await screen.findByText('Past todo');
+    expect(todo.closest('.todo-card')).toHaveClass('overdue');
+    fireEvent.click(screen.getByLabelText('Edit "Past todo"'));
+    fireEvent.change(screen.getByLabelText('Edit due date'), { target: { value: '2099-01-01' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('Past todo').closest('.todo-card')).not.toHaveClass('overdue');
+      expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
     });
   });
 

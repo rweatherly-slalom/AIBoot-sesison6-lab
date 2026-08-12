@@ -334,6 +334,11 @@ p {
   color: var(--success-color);
 }
 
+.todo-card.overdue {
+  border-left: 4px solid var(--danger-color);
+  padding-left: calc(var(--space-sm) - 3px);
+}
+
 .todo-checkbox {
   width: 20px;
   height: 20px;
@@ -364,6 +369,16 @@ p {
   margin: 4px 0 0 0;
   font-size: 12px;
   color: var(--text-secondary);
+}
+
+.todo-card.overdue .todo-due-date,
+.todo-overdue-status {
+  color: var(--danger-color);
+}
+
+.todo-overdue-status {
+  display: block;
+  font-weight: 600;
 }
 
 .todo-actions {

@@ -19,6 +19,11 @@ describe('TodoCard Component', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    jest.useFakeTimers().setSystemTime(new Date(2026, 7, 12, 12));
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   it('should render todo title and due date', () => {
@@ -98,5 +103,45 @@ describe('TodoCard Component', () => {
     render(<TodoCard todo={todoNoDate} {...mockHandlers} isLoading={false} />);
     
     expect(screen.queryByText(/Due:/)).not.toBeInTheDocument();
+  });
+
+  it('shows an accessible overdue status for an incomplete todo due before today', () => {
+    const overdueTodo = { ...mockTodo, dueDate: '2026-08-11' };
+    const { container } = render(<TodoCard todo={overdueTodo} {...mockHandlers} isLoading={false} />);
+
+    expect(container.querySelector('.todo-card')).toHaveClass('overdue');
+    expect(screen.getByText('Overdue')).toBeInTheDocument();
+    expect(screen.getByText(/August 11, 2026/)).toBeInTheDocument();
+  });
+
+  it.each([
+    ['completed', { dueDate: '2026-08-11', completed: 1 }],
+    ['due today', { dueDate: '2026-08-12' }],
+    ['due in the future', { dueDate: '2026-08-13' }],
+    ['without a due date', { dueDate: null }],
+  ])('does not show overdue status for a todo that is %s', (description, updates) => {
+    const todo = { ...mockTodo, ...updates };
+    const { container } = render(<TodoCard todo={todo} {...mockHandlers} isLoading={false} />);
+
+    expect(container.querySelector('.todo-card')).not.toHaveClass('overdue');
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+  });
+
+  it('updates overdue status immediately when completion and due date props change', () => {
+    const overdueTodo = { ...mockTodo, dueDate: '2026-08-11', completed: 0 };
+    const { container, rerender } = render(
+      <TodoCard todo={overdueTodo} {...mockHandlers} isLoading={false} />
+    );
+
+    expect(container.querySelector('.todo-card')).toHaveClass('overdue');
+
+    rerender(<TodoCard todo={{ ...overdueTodo, completed: 1 }} {...mockHandlers} isLoading={false} />);
+    expect(container.querySelector('.todo-card')).not.toHaveClass('overdue');
+
+    rerender(<TodoCard todo={{ ...overdueTodo, dueDate: '2026-08-13' }} {...mockHandlers} isLoading={false} />);
+    expect(container.querySelector('.todo-card')).not.toHaveClass('overdue');
+
+    rerender(<TodoCard todo={overdueTodo} {...mockHandlers} isLoading={false} />);
+    expect(container.querySelector('.todo-card')).toHaveClass('overdue');
   });
 });

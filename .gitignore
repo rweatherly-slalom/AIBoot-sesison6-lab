@@ -9,14 +9,18 @@ node_modules/
 
 # Production
 /packages/frontend/build
+dist/
+build/
 
 # Misc
 .DS_Store
+.env*
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
