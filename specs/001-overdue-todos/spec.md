@@ -8,6 +8,12 @@
 
 **Input**: User description: "Support for Overdue Todo Items - Users need a clear, visual way to identify which todos have not been completed by their due date, so they can prioritize work and quickly spot overdue items without manually checking dates against today's date."
 
+## Clarifications
+
+### Session 2026-08-12
+
+- No clarifications needed.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Spot overdue todos at a glance (Priority: P1)
